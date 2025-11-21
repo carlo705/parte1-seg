@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Tasas de Cambio{% endblock %}
+
+{% block content %}
+<h2>Tasas de Cambio (Base: {{ tasas.base_code if tasas.base_code else 'PEN' }})</h2>
+
+{% if tasas and tasas.PEN is not none %}
+    <p>Última actualización: {{ tasas.time_last_update_utc }}</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Moneda</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>PEN</td>
+                <td>{{ tasas.PEN }}</td>
+            </tr>
+            <tr>
+                <td>EUR</td>
+                <td>{{ tasas.EUR }}</td>
+            </tr>
+            <tr>
+                <td>USD</td>
+                <td>{{ tasas.USD }}</td>
+            </tr>
+        </tbody>
+    </table>
+{% else %}
+    <p>No se encontraron tasas disponibles.</p>
+{% endif %}
+
+{% endblock %}
